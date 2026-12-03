@@ -73,6 +73,17 @@
 		</section>
 
 		<section class="card">
+			<h2 class="card-header">Service Methods on Steam Websites</h2>
+			<div class="card-body">
+				<p>Steam's own websites call service methods through <code>https://&lt;host&gt;/um/&lt;service&gt;/&lt;method&gt;</code> on the Store, Community, Help and Checkout hosts. The service name has no <code>I</code> prefix or <code>Service</code> suffix, and there is no version.</p>
+				<div class="code-block">https://store.steampowered.com/um/StoreBrowse/GetItems?input_protobuf_encoded=XXXX</div>
+				<p>Each host serves only the methods enabled for it and returns 404 for the rest. Some methods are available only there and not on <code>api.steampowered.com</code>.</p>
+				<p>Requests are authenticated with the site's login cookie instead of a key or access token, and requests with an <code>Origin</code> header of another site return 401.</p>
+				<p>Only protobuf is supported. Read-only methods use GET with the request in <code>input_protobuf_encoded</code>; other methods use POST with the raw protobuf as the body and <code>Content-Type: application/octet-stream</code>, and the wrong HTTP method returns 405. <code>input_json</code> and form-encoded bodies return 400, and <code>format</code> is ignored. The response body is raw protobuf, with the result in the <code>x-eresult</code> header.</p>
+			</div>
+		</section>
+
+		<section class="card">
 			<h2 class="card-header">Steam Web API Response Formats</h2>
 			<div class="card-body">
 				<p>Steam supports returning Web API responses in multiple formats. By default, all responses are returned JSON encoded. However, each request can optionally contain a <code>format</code> parameter to specify the desired response format. The following values can be passed for this parameter: <code>json</code>, <code>xml</code>, <code>vdf</code>, and <code>protobuf_raw</code>.</p>
