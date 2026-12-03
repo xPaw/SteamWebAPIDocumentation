@@ -154,17 +154,19 @@ export default defineComponent({
 		},
 		'userData.access_token'(value: string): void {
 			try {
-				if (value.length > 2 && value[0] === '{' && value[value.length - 1] === '}') {
-					const obj = JSON.parse(value);
+				// steamLoginSecure cookie value is "<steamid>||<jwt>", URL-encoded
+				const decodedValue = decodeURIComponent(value);
+				const separatorIndex = decodedValue.indexOf('||');
 
-					if (obj.data?.webapi_token) {
-						this.userData.access_token = obj.data.webapi_token;
-						return;
-					}
+				if (separatorIndex !== -1) {
+					this.userData.access_token = decodedValue.substring(separatorIndex + 2);
+					return;
 				}
+
 				if (/^[\w-]+\.[\w-]+\.[\w-]+$/.test(value)) {
 					const jwt = value.split('.');
-					const token = JSON.parse(atob(jwt[1]));
+					const payload = jwt[1].replace(/-/g, '+').replace(/_/g, '/');
+					const token = JSON.parse(atob(payload));
 
 					this.accessTokenExpiration = token.exp * 1000;
 					this.accessTokenAudience = token.aud;

@@ -189,16 +189,10 @@
 							<div class="card-body">
 								<p>Some APIs work with access tokens, if you have one you can provide it here and it will be preferred over the webapi key.</p>
 								<p v-if="accessTokenAudience.length > 0">Currently entered token is for <span class="badge badge-accent" v-for="aud in accessTokenAudience" :key="aud">{{ aud }}</span> with steamid {{ accessTokenSteamId }} and expires on {{ formatAccessTokenExpirationDate }}.</p>
-								<p>Here's how to get a store token:</p>
+								<p>Here's how to get a token:</p>
 								<ul>
-									<li>Open <a href="https://store.steampowered.com/pointssummary/ajaxgetasyncconfig" target="_blank"><code>https://store.steampowered.com/pointssummary/ajaxgetasyncconfig</code></a></li>
-									<li>Copy the value of <code>webapi_token</code> or simply paste the full JSON in</li>
-								</ul>
-
-								<p>Here's how to get a community token:</p>
-								<ul>
-									<li>Open <a href="https://steamcommunity.com/my/edit/info" target="_blank"><code>https://steamcommunity.com/my/edit/info</code></a></li>
-									<li>Run the following script: <code>JSON.parse(application_config.dataset.loyalty_webapi_token)</code> <i>(or manually copy data-loyalty_webapi_token from application_config element)</i></li>
+									<li>Log in on <a href="https://store.steampowered.com/" target="_blank"><code>https://store.steampowered.com/</code></a> or <a href="https://steamcommunity.com/" target="_blank"><code>https://steamcommunity.com/</code></a></li>
+									<li>In the browser's developer tools, copy the value of that site's <code>steamLoginSecure</code> cookie and paste it here</li>
 								</ul>
 							</div>
 						</div>
