@@ -46,6 +46,14 @@ foreach( $AllDocs as $fileInfo )
 			continue;
 		}
 
+		$HttpMethod = $Url[ 0 ];
+
+		// Skip code blocks that are not an HTTP request line, such as shell commands or HTML snippets
+		if( $HttpMethod !== 'GET' && $HttpMethod !== 'POST' )
+		{
+			continue;
+		}
+
 		$UrlPath = parse_url( $Url[ 1 ], PHP_URL_PATH );
 
 		if( empty( $UrlPath ) )
@@ -54,7 +62,6 @@ foreach( $AllDocs as $fileInfo )
 		}
 
 		$Parameters = [];
-		$HttpMethod = $Url[ 0 ];
 		$HttpPath = explode( '/', $UrlPath );
 
 		if( count( $HttpPath ) < 4 )

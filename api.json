@@ -1,6 +1,4 @@
 {
-    "": [],
-    ".local": [],
     "IAccountCartService": {
         "AddItemsToCart": {
             "_type": "undocumented",
