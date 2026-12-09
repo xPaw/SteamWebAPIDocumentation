@@ -44112,6 +44112,20 @@
                             "type": "uint32[]",
                             "optional": true,
                             "description": ""
+                        },
+                        {
+                            "name": "categoryids_must_match[0]",
+                            "type": "CStoreQueryFilters_CategoryFilter[]",
+                            "optional": true,
+                            "description": "",
+                            "extra": [
+                                {
+                                    "name": "categoryids[0]",
+                                    "type": "uint32[]",
+                                    "optional": true,
+                                    "description": ""
+                                }
+                            ]
                         }
                     ]
                 },
@@ -44653,6 +44667,20 @@
                                     "type": "uint32[]",
                                     "optional": true,
                                     "description": ""
+                                },
+                                {
+                                    "name": "categoryids_must_match[0]",
+                                    "type": "CStoreQueryFilters_CategoryFilter[]",
+                                    "optional": true,
+                                    "description": "",
+                                    "extra": [
+                                        {
+                                            "name": "categoryids[0]",
+                                            "type": "uint32[]",
+                                            "optional": true,
+                                            "description": ""
+                                        }
+                                    ]
                                 }
                             ]
                         }
@@ -45344,6 +45372,20 @@
                             "type": "uint32[]",
                             "optional": true,
                             "description": ""
+                        },
+                        {
+                            "name": "categoryids_must_match[0]",
+                            "type": "CStoreQueryFilters_CategoryFilter[]",
+                            "optional": true,
+                            "description": "",
+                            "extra": [
+                                {
+                                    "name": "categoryids[0]",
+                                    "type": "uint32[]",
+                                    "optional": true,
+                                    "description": ""
+                                }
+                            ]
                         }
                     ]
                 },
@@ -45598,6 +45640,44 @@
                             "description": ""
                         }
                     ]
+                },
+                {
+                    "name": "short_term",
+                    "type": "bool",
+                    "optional": true,
+                    "description": ""
+                },
+                {
+                    "name": "on_sale_only",
+                    "type": "bool",
+                    "optional": true,
+                    "description": ""
+                },
+                {
+                    "name": "context",
+                    "type": "StoreBrowseContext",
+                    "optional": true,
+                    "description": "",
+                    "extra": [
+                        {
+                            "name": "language",
+                            "type": "string",
+                            "optional": true,
+                            "description": ""
+                        },
+                        {
+                            "name": "elanguage",
+                            "type": "int32",
+                            "optional": true,
+                            "description": ""
+                        },
+                        {
+                            "name": "country_code",
+                            "type": "string",
+                            "optional": true,
+                            "description": ""
+                        }
+                    ]
                 }
             ]
         },
@@ -45662,6 +45742,44 @@
                         {
                             "name": "salepagegid",
                             "type": "fixed64",
+                            "optional": true,
+                            "description": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "short_term",
+                    "type": "bool",
+                    "optional": true,
+                    "description": ""
+                },
+                {
+                    "name": "on_sale_only",
+                    "type": "bool",
+                    "optional": true,
+                    "description": ""
+                },
+                {
+                    "name": "context",
+                    "type": "StoreBrowseContext",
+                    "optional": true,
+                    "description": "",
+                    "extra": [
+                        {
+                            "name": "language",
+                            "type": "string",
+                            "optional": true,
+                            "description": ""
+                        },
+                        {
+                            "name": "elanguage",
+                            "type": "int32",
+                            "optional": true,
+                            "description": ""
+                        },
+                        {
+                            "name": "country_code",
+                            "type": "string",
                             "optional": true,
                             "description": ""
                         }
