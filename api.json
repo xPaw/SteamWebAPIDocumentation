@@ -214,6 +214,12 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "name": "navdata_appid",
+                    "type": "uint32",
+                    "optional": true,
+                    "description": ""
                 }
             ]
         },
@@ -6508,6 +6514,12 @@
                             "type": "uint32",
                             "optional": true,
                             "description": ""
+                        },
+                        {
+                            "name": "quarantine_id",
+                            "type": "fixed64",
+                            "optional": true,
+                            "description": ""
                         }
                     ]
                 }
@@ -7231,6 +7243,12 @@
                         {
                             "name": "appid",
                             "type": "uint32",
+                            "optional": true,
+                            "description": ""
+                        },
+                        {
+                            "name": "quarantine_id",
+                            "type": "fixed64",
                             "optional": true,
                             "description": ""
                         }
@@ -44845,6 +44863,12 @@
                     "type": "string",
                     "optional": true,
                     "description": "2-character override country code for pulling data from other countries"
+                },
+                {
+                    "name": "apply_user_preferences",
+                    "type": "bool",
+                    "optional": true,
+                    "description": ""
                 }
             ]
         },
